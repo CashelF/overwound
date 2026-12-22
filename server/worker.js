@@ -26,12 +26,21 @@ const MAX_MESSAGES_PER_SECOND = 40;
 const FEWEST = 3; // racers; robots make up the number
 // Two toys can reach the bell at once, and one may be further from here than the other.
 const PHOTO_MS = 350;
-// Every robot can do any map. How well they choose to is another matter.
+// Every robot can do any map. How well they choose to is another matter. `lead` is how far ahead of the
+// people they go, as a share of the course.
 const ROBOTS = [
   { pace: 0.8, clumsy: 0.1, lead: 0.05 },
   { pace: 0.88, clumsy: 0.06, lead: 0.1 },
   { pace: 0.94, clumsy: 0.13, lead: 0.07 },
 ];
+const AFTER_YOU = -0.005;
+
+// Everyone has a place of their own on a landing, or two who wait there would stand inside each other.
+const mark = makeToy();
+const ownPlace = (course, { cp, spot, on }) => {
+  placeToy(mark, course, cp, spot);
+  return { on: [on], p: [mark.x, mark.y, mark.z] };
+};
 
 const ORIGIN = /^https:\/\/(www\.)?cashel\.dev$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const ROOM_PATH = /^\/r\/([a-z0-9-]{1,24})$/;
@@ -324,14 +333,16 @@ export class Room extends DurableObject {
     const { body, pilot } = p;
     for (; p.ticks < until; p.ticks += 1) {
       const n = p.ticks;
-      if (body.on >= 0 && pilot.i === course.checks[body.cp].node && n >= 0) {
-        // It gets its breath back on a landing, and is too polite to get far ahead.
-        if (p.rested !== body.cp) {
-          p.rested = body.cp;
-          pilot.pause = Math.max(pilot.pause, n + Math.floor(rand(4, 45)));
-        } else if (!pilot.plan && p.far > front + p.robot.lead) pilot.pause = Math.max(pilot.pause, n + 20);
+      // It is too polite to get far ahead: it waits on a landing for the best of the people, and on the
+      // last one until they have gone by.
+      const lead = body.cp === course.checks.length - 2 ? AFTER_YOU : p.robot.lead;
+      const here = body.on >= 0 && !body.done && pilot.i === course.checks[body.cp].node;
+      const waits = here && p.far > front + lead;
+      if (waits) {
+        pilot.plan = null;
+        pilot.pause = n + 20;
       }
-      step(body, pilot.think(body, n), course, n);
+      step(body, waits ? pilot.hold(body, n, ownPlace(course, body)) : pilot.think(body, n), course, n);
       p.ev |= body.ev & TOLD;
       if (body.done && !p.done) {
         p.cp = body.cp;
@@ -404,7 +415,7 @@ export class Room extends DurableObject {
     this.limit = Math.round(Math.min(130, Math.max(70, parOf(this.map) * 1.85 + 12))) * 1000;
     this.photo = 0;
     for (const p of this.players.values()) {
-      Object.assign(p, this.line(), { at: null, ev: 0, fresh: false, rested: -1 });
+      Object.assign(p, this.line(), { at: null, ev: 0, fresh: false });
       if (p.robot) this.board(p);
     }
     this.crew();

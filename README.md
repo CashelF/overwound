@@ -96,8 +96,9 @@ the clock.
 are in: anyone who opens it joins you.
 
 When there are fewer than three people in a room, one or two robots, Marvin and Trillian, make up
-the numbers. They race properly but are too polite to get far ahead of you, and they leave as
-people arrive: with three in the room there are none.
+the numbers. They race properly but are too polite to get far ahead: they wait on a landing for
+whoever is behind, and on the last one until you have gone by. They leave as people arrive: with
+three in the room there are none.
 
 ## How it is built
 
