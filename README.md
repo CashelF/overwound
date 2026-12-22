@@ -8,7 +8,7 @@ laptops.
 
 **Play:** https://cashel.dev/overwound/
 
-![Racing through twelve of the rooms](docs/racing.webp)
+<img src="docs/racing.webp" alt="Racing through twelve of the rooms" width="100%" />
 
 ## How it plays
 
