@@ -17,14 +17,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./style.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
-          "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.core.min.js"
-        }
-      }
+    <script>
+      // Browsers may keep these files for hours, so they are asked for by the time of the last push, which
+      // is what GitHub Pages dates the page with. And all at once, not each when another turns out to need it.
+      const pushed = Date.parse(document.lastModified) / 1000;
+      const three = "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three";
+      const imports = { three: `${three}.module.min.js`, [`${three}.core.js`]: `${three}.core.min.js` };
+      for (const [folder, files] of [
+        ["", "game world controls eye hud net racer sound"],
+        ["rules/", "shared physics course maps"],
+        ["toys/", "toys shop booth"],
+        ["pieces/", "pieces contraptions costumes crates discs"],
+        ["rooms/", "rooms moods furniture annexe skies"],
+        ["render/", "stage paint mold lens fx"],
+      ]) for (const file of files.split(" ")) imports[`./src/${folder}${file}.js`] = `./src/${folder}${file}.js?${pushed}`;
+      document.write(
+        `<link rel="stylesheet" href="./style.css?${pushed}" />`,
+        `<script type="importmap">${JSON.stringify({ imports })}<\/script>`,
+        ...Object.values(imports).map((url) => `<link rel="modulepreload" href="${url}" />`),
+      );
     </script>
   </head>
   <body>
@@ -112,6 +123,6 @@
           : "The game did not load. Check your connection, then open the page again.";
       }, true);
     </script>
-    <script type="module" src="./src/game.js"></script>
+    <script type="module">import "./src/game.js";</script>
   </body>
 </html>

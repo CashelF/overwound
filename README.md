@@ -186,6 +186,9 @@ and in WebKit, the engine of Safari and of every browser on an iPhone.
   the machines, and at the same measured loudness in every room.
 - **Frame rate.** The game watches its own frame rate and draws fewer pixels when it cannot keep
   up. The next course is built a little at a time while the last one is still being cheered.
+- **Loading.** [index.html](index.html) lists the modules, so that they are all fetched at once,
+  and asks for them by the time of the last push, so that a browser which kept the old ones does
+  not go on using them. A new module goes on that list.
 
 ### Server
 
@@ -265,7 +268,7 @@ The code is laid out with `npx dprint fmt`, which reads [dprint.json](dprint.jso
 
 - **The page** is this repository's root, served as it is by GitHub Pages from the `main` branch
   at https://cashel.dev/overwound/. There is no build step, and `.nojekyll` tells Pages not to run
-  one. A push to `main` is a release.
+  one. A push to `main` is a release, and is out about a minute later.
 - **The room server** is the Worker `overwound`, deployed from `server/` with
   `npx wrangler deploy`. It only needs deploying again when [server/worker.js](server/worker.js)
   or something in [src/rules](src/rules) changes. A deploy ends the round in every open room;
