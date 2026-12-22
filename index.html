@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#2a1620" />
+    <title>Overwound — a race for wind-up toys</title>
+    <meta name="description" content="A multiplayer parkour race for wind-up toys, over gears, pistons and music boxes. A hundred thousand courses, no sign-up, on phones and laptops." />
+    <link rel="canonical" href="https://cashel.dev/overwound/" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Overwound" />
+    <meta property="og:description" content="A multiplayer parkour race for wind-up toys. First to ring the bell." />
+    <meta property="og:url" content="https://cashel.dev/overwound/" />
+    <meta property="og:image" content="https://cashel.dev/OverwoundDemo.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
+          "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.core.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="c" aria-label="A toy workshop, with a course of gears and springs running through it"></canvas>
+    <div id="tags" aria-hidden="true"></div>
+
+    <header id="top">
+      <div class="corner">
+        <a class="mark" href="/" aria-label="Back to cashel.dev">cf<span>.</span></a>
+        <button id="leave" type="button" hidden>Leave</button>
+      </div>
+      <nav>
+        <button id="invite" type="button" hidden>Invite</button>
+        <button id="sound" type="button" aria-pressed="false">Sound</button>
+      </nav>
+    </header>
+
+    <div id="hud" hidden>
+      <div id="clock" role="timer" aria-live="off">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path class="track" /><path class="wound" pathLength="1" /></svg>
+        <b></b>
+      </div>
+      <div id="ruler" aria-hidden="true"><div class="wood"></div><div class="racers"></div></div>
+      <ol id="board" aria-label="Standings"></ol>
+      <p id="place" aria-hidden="true"><b></b><i></i><span></span></p>
+      <div id="wound" hidden aria-hidden="true"><span>Overwound!</span><i></i></div>
+      <p id="keys" hidden></p>
+    </div>
+
+    <div id="card" hidden>
+      <p class="eyebrow"></p>
+      <h2></h2>
+      <p class="lede"></p>
+    </div>
+    <div id="count" aria-hidden="true"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <div id="stick" hidden aria-hidden="true"><i></i></div>
+    <div id="pads" hidden>
+      <button id="pad-squeak" type="button" aria-label="Squeak"></button>
+      <button id="pad-dive" type="button">Dive</button>
+      <button id="pad-jump" type="button">Jump</button>
+    </div>
+
+    <section id="start" aria-labelledby="start-title">
+      <h1 id="start-title">Overwound</h1>
+      <p class="lede">A race for wind-up toys. Everyone who is here runs the same course, and the first to ring the bell takes the round.</p>
+      <div class="chooser" role="group" aria-label="Your toy">
+        <button id="toy-prev" type="button" aria-label="Previous toy"></button>
+        <p><strong id="toy-name" aria-live="polite"></strong><small id="toy-kind"></small></p>
+        <button id="toy-next" type="button" aria-label="Next toy"></button>
+      </div>
+      <div id="paints" role="radiogroup" aria-label="Paint"></div>
+      <label class="field"><span>Name</span><input id="name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" /></label>
+      <div class="actions">
+        <button id="play" class="solid" type="button">Play</button>
+        <button id="private" class="line" type="button">Private room</button>
+      </div>
+      <p class="note" id="hint" hidden></p>
+    </section>
+
+    <section id="results" hidden aria-live="polite">
+      <p class="eyebrow"></p>
+      <h2></h2>
+      <ol></ol>
+      <p class="next"></p>
+    </section>
+
+    <section id="status" hidden aria-live="polite">
+      <h2></h2>
+      <p class="lede"></p>
+      <button class="solid" type="button"></button>
+    </section>
+
+    <div id="wait"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 36v24M27 60h10M27 53h10M32 36c-9 0-22-3-22-13S25 11 32 24c7-13 22-11 22-1S41 36 32 36z" /></svg><p>Winding up</p></div>
+
+    <script>
+      // Says so when it can't start, rather than winding up for ever.
+      addEventListener("error", (e) => {
+        const wait = document.getElementById("wait");
+        if (wait.matches(".done, .sorry") || (e.target !== window && e.target.tagName !== "SCRIPT")) return;
+        wait.className = "sorry";
+        wait.lastChild.textContent = /webgl/i.test(e.message)
+          ? "This browser can’t draw 3D graphics. Try another one, or turn on hardware acceleration in its settings."
+          : "The game did not load. Check your connection, then open the page again.";
+      }, true);
+    </script>
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>

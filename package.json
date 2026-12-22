@@ -1,0 +1,9 @@
+{
+  "name": "overwound",
+  "description": "A multiplayer parkour race for wind-up toys, in the browser",
+  "homepage": "https://cashel.dev/overwound/",
+  "repository": "github:CashelF/overwound",
+  "author": "Cashel Fitzgerald",
+  "private": true,
+  "type": "module"
+}

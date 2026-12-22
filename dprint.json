@@ -1,0 +1,32 @@
+{
+  "lineWidth": 120,
+  "indentWidth": 2,
+  "newLineKind": "lf",
+  "typescript": {
+    "quoteStyle": "preferDouble",
+    "semicolons": "prefer",
+    "useBraces": "maintain",
+    "operatorPosition": "maintain",
+    "arrowFunction.useParentheses": "force",
+    "arrayExpression.linePerElement": false,
+    "arrayExpression.preferSingleLine": true,
+    "arguments.linePerArgument": false,
+    "arguments.preferSingleLine": true,
+    "module.sortImportDeclarations": "maintain",
+    "module.sortExportDeclarations": "maintain",
+    "importDeclaration.sortNamedImports": "maintain",
+    "exportDeclaration.sortNamedExports": "maintain"
+  },
+  "includes": [
+    "**/*.js"
+  ],
+  "excludes": [
+    "**/node_modules",
+    "**/.wrangler",
+    "shots",
+    "src/rules/maps.js"
+  ],
+  "plugins": [
+    "https://plugins.dprint.dev/typescript-0.104.2.wasm"
+  ]
+}
