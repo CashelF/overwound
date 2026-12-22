@@ -14,9 +14,6 @@
     <meta property="og:url" content="https://cashel.dev/overwound/" />
     <meta property="og:image" content="https://cashel.dev/OverwoundDemo.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
     <script>
       // Browsers may keep these files for hours, so they are asked for by the time of the last push, which
       // is what GitHub Pages dates the page with. And all at once, not each when another turns out to need it.
@@ -37,6 +34,9 @@
         ...Object.values(imports).map((url) => `<link rel="modulepreload" href="${url}" />`),
       );
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body>
     <canvas id="c" aria-label="A toy workshop, with a course of gears and springs running through it"></canvas>
